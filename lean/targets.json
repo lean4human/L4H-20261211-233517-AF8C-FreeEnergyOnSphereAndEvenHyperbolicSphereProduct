@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-233517-AF8C-FreeEnergyOnSphereAndEvenHyperbolicSphereProduct",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove or disprove the following conjecture. For all integers $d$ and $k$ satisfying $1\\le k\\le\\lceil d/2\\rceil-1$, the renormalized free energy of the conformally coupled free scalar satisfies\n\n$$\nF_{\\mathrm{ren}}[H^{2k}\\times S^{d-2k}]\n=F_{\\mathrm{ren}}[S^d].\n$$\n\nUse Dirichlet boundary conditions on the hyperbolic factor. The equality compares the coefficient of the logarithmic term and the finite part separately, equivalently the free energies as functions of the common logarithmic scale.\n\n$$\nA[H^{2k}\\times S^{d-2k}]=A[S^d],\n\\qquad\nF_{\\mathrm{fin}}[H^{2k}\\times S^{d-2k}]=F_{\\mathrm{fin}}[S^d].\n$$",
+          "title": "Free energy on a sphere and a product with even-dimensional hyperbolic space",
+          "value": "This conjecture asks whether two conformally related geometries have the same zeta-regularized free energy for the conformally coupled free scalar with Dirichlet boundary conditions. It tests both the logarithmic anomaly and the finite term in every allowed dimension split."
+        },
+        "zh": {
+          "statement": "请证明或反驳下述猜想。对任意满足 $1\\le k\\le\\lceil d/2\\rceil-1$ 的整数 $d,k$，共形耦合自由标量场的重整化自由能满足\n\n$$\nF_{\\mathrm{ren}}[H^{2k}\\times S^{d-2k}]\n=F_{\\mathrm{ren}}[S^d].\n$$\n\n双曲因子采用狄利克雷边界条件。两边使用同一对数尺度，等式分别比较对数项系数与有限部分。\n\n$$\nA[H^{2k}\\times S^{d-2k}]=A[S^d],\n\\qquad\nF_{\\mathrm{fin}}[H^{2k}\\times S^{d-2k}]=F_{\\mathrm{fin}}[S^d].\n$$",
+          "title": "球面与偶维双曲空间乘积上的自由能猜想",
+          "value": "这个猜想问在狄利克雷边界条件下，两种共形相关的几何空间是否给出相同的共形耦合自由标量场正则化自由能。它比较每种允许的维度分解中对数异常项的系数及有限项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tatsuma Nishioka",
+          "Yoshiki Sato"
+        ],
+        "locator": "Section One, subsection One, equation One point Thirteen and footnote Five. Section Four, subsection Three, part Two, equations Four point Seventy-Three through Four point Seventy-Five. Printed pages seven and thirty-seven.",
+        "path": "README.md",
+        "prior_credit": "Nishioka and Sato state the all-dimension family and credit earlier conjectures to D. Rodríguez-Gómez and J. G. Russo. They also cite those authors for the finite-part comparison in odd dimensions through dimension seven.",
+        "revision": "caefc7ffe7693fb0951ab2e9293268a2651d53f1",
+        "sha256": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25"
+      },
+      "state": "preparing",
+      "target_digest": "f6a111cc8d26f29a3d74e2c9fbd34b977355577575eaa0af5638ee6b2e31e48a"
+    }
+  }
 }
