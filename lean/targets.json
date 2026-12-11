@@ -24,6 +24,30 @@
           "value": "这个猜想问在狄利克雷边界条件下，两种共形相关的几何空间是否给出相同的共形耦合自由标量场正则化自由能。它比较每种允许的维度分解中对数异常项的系数及有限项。"
         }
       },
+      "review": {
+        "boundary_cases": "The smallest split has a two dimensional hyperbolic factor and a circle. The polynomial density has an empty product in hyperbolic dimension two and the circle zero mode receives the prescribed separate treatment.",
+        "correspondence": {
+          "conclusion": "The equalities compare the real zero values and real derivatives of the product and sphere spectral zeta functions.",
+          "correspondence": "The series and integrals in the manuscript determine the same three analytic continuations as the frozen Lean expressions. The circle thermal term is then added near zero.",
+          "definitions": "Section Three gives the sphere spectrum. Section Four gives the Plancherel measure, Dirichlet product spectrum, order of summation and integration, and circle mode regularization.",
+          "hypotheses": "The splitting index is positive, the complementary sphere dimension is positive, and both geometries use the same radius and renormalization scale.",
+          "reviewer": "site-review-inPww7jwWrBdkEs-OmW5oziWYnsWXjZ9VK5QaV5DJrY",
+          "scope": "The formalization concerns the entire dimension family stated by Nishioka and Sato, including the separately discussed circle case. Their finite checks and physical argument leave the general finite term identity open in the fixed source.",
+          "source_statement": "Equation Four point Seventy Five asserts equality of renormalized free energies for every allowed even hyperbolic dimension split. The preceding two equations state the coefficient and finite term separately."
+        },
+        "dependencies": "The statement uses standard sphere multiplicities and the specified spectral regularization. The related appendix identity for an isolated hyperbolic space is a separate formal result.",
+        "domains": "The natural dimensions and degrees label manifolds and their modes. Positive real frequencies are integrated, and the analytic continuation parameter is complex.",
+        "evidence": {
+          "audit_sha256": "6c614f5b047f5a7c882ce97625f9ae46d2ff62ac2bc58772428d21415a41377f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f130f54fca0ebad2d93a642306b492db82826411c0cd838fe1a2c7a89854c678"
+        },
+        "nonvacuity": "There are valid splits for all total dimensions at least three. The common convergence half plane makes the analytic germs determined, so their zero values and derivatives cannot be chosen freely.",
+        "preparer": "site-publication-caefc7ffe7693fb0951ab2e9293268a2651d53f1",
+        "reviewer": "site-review-inPww7jwWrBdkEs-OmW5oziWYnsWXjZ9VK5QaV5DJrY",
+        "source_sha256": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25",
+        "target_digest": "f6a111cc8d26f29a3d74e2c9fbd34b977355577575eaa0af5638ee6b2e31e48a"
+      },
       "source": {
         "authors": [
           "Tatsuma Nishioka",
@@ -35,7 +59,7 @@
         "revision": "caefc7ffe7693fb0951ab2e9293268a2651d53f1",
         "sha256": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f6a111cc8d26f29a3d74e2c9fbd34b977355577575eaa0af5638ee6b2e31e48a"
     }
   }
