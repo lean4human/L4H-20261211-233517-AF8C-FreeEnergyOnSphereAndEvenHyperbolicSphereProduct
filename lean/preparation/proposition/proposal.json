@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Prove or disprove the following conjecture. For all integers $d$ and $k$ satisfying $1\\le k\\le\\lceil d/2\\rceil-1$, the renormalized free energy of the conformally coupled free scalar satisfies",
+      "id": "dimension-split",
+      "lean_fragment": "  ∀ d k : ℕ, 1 ≤ k → 2 * k < d →\n    let sphereDimension := d - 2 * k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $r=d-2k$. The angular mass and multiplicity are\n\n$$\n\\nu_{\\ell}^{(m)}=\\ell+\\frac{m-1}{2},\n\\qquad\ng_m(\\ell)=\\frac{(2\\ell+m-1)(\\ell+m-2)!}{(m-1)!\\,\\ell!}\n\\quad(m\\ge 2,\\ \\ell\\ge 0).\n$$\n\nFor the circle use $\\nu_\\ell^{(1)}=\\ell$, with $g_1(0)=1$ and $g_1(\\ell)=2$ for $\\ell\\ge1$. The sphere zeta function is obtained from\n\n$$\n\\zeta_{S^d}(s)=\\sum_{\\ell=0}^{\\infty} g_d(\\ell)\n\\left[\\bigl(\\nu_\\ell^{(d)}+\\tfrac12\\bigr)^{-s}\n+\\bigl(\\nu_\\ell^{(d)}-\\tfrac12\\bigr)^{-s}\\right].\n$$",
+      "id": "sphere-angular-spectrum",
+      "lean_fragment": "    let angularMass : ℕ → ℕ → ℂ := fun dimension degree =>\n      (degree : ℂ) + ((dimension : ℂ) - 1) / 2\n    let multiplicity : ℕ → ℕ → ℂ := fun dimension degree =>\n      if dimension = 1 then\n        if degree = 0 then 1 else 2\n      else\n        (2 * (degree : ℂ) + (dimension : ℂ) - 1) *\n          (Nat.factorial (degree + dimension - 2) : ℂ) /\n          ((Nat.factorial (dimension - 1) : ℂ) * (Nat.factorial degree : ℂ))\n    let spectralPair : ℂ → ℂ → ℂ → ℂ := fun center shift s =>\n      Complex.cpow (center + shift) (-s) + Complex.cpow (center - shift) (-s)\n    let sphereSeries : ℂ → ℂ := fun s =>\n      tsum (fun degree : ℕ =>\n        multiplicity d degree * spectralPair (angularMass d degree) (1 / 2) s)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the product the two terms in the split Plancherel density are\n\n$$\nP_k(\\omega)=\\frac{(-1)^k}{(2k-1)!}\\,\n\\omega\\prod_{j=1}^{k-1}\\left(\\omega^2+(j-\\tfrac12)^2\\right),\n\\qquad T_k(\\omega)=\\frac{-2P_k(\\omega)}{e^{2\\pi\\omega}+1}.\n$$",
+      "id": "plancherel-density",
+      "lean_fragment": "    let polynomialDensity : ℝ → ℂ := fun frequency =>\n      ((-1 : ℂ) ^ k / (Nat.factorial (2 * k - 1) : ℂ)) * (frequency : ℂ) *\n        Finset.prod (Finset.range (k - 1)) (fun j : ℕ =>\n          (frequency : ℂ) ^ (2 : ℕ) + ((j : ℂ) + 1 / 2) ^ (2 : ℕ))\n    let thermalDensity : ℝ → ℂ := fun frequency =>\n      (-2 : ℂ) * polynomialDensity frequency /\n        ((Real.exp (2 * Real.pi * frequency) : ℂ) + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty product is one. Put $L=1$ for $r=1$ and $L=0$ for $r\\ge2$. Use the following two spectral expressions with the indicated order of integration and summation.\n\n$$\n\\begin{aligned}\nZ_1(s)&=\\sum_{\\ell\\ge L}g_r(\\ell)\\int_0^\\infty P_k(\\omega)\n\\left[(\\omega+i\\nu_\\ell^{(r)})^{-s}+(\\omega-i\\nu_\\ell^{(r)})^{-s}\\right]\\,d\\omega,\\\\\nZ_2(s)&=\\int_0^\\infty T_k(\\omega)\\sum_{\\ell\\ge L}g_r(\\ell)\n\\left[(\\nu_\\ell^{(r)}+i\\omega)^{-s}+(\\nu_\\ell^{(r)}-i\\omega)^{-s}\\right]\\,d\\omega.\n\\end{aligned}\n$$",
+      "id": "product-spectral-pair",
+      "lean_fragment": "    let integrate : (ℝ → ℂ) → ℂ := fun f =>\n      MeasureTheory.integral (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))) f\n    -- The circle mode of degree zero is omitted from the polynomial term.\n    let firstDegree : ℕ := if sphereDimension = 1 then 1 else 0\n    let polynomialSeries : ℂ → ℂ := fun s =>\n      tsum (fun index : ℕ =>\n        let degree := index + firstDegree\n        multiplicity sphereDimension degree *\n          integrate (fun frequency =>\n            polynomialDensity frequency *\n              spectralPair (frequency : ℂ)\n                (Complex.I * angularMass sphereDimension degree) s))\n    let thermalSeries : ℂ → ℂ := fun s =>\n      integrate (fun frequency =>\n        thermalDensity frequency *\n          tsum (fun index : ℕ =>\n            let degree := index + firstDegree\n            multiplicity sphereDimension degree *\n              spectralPair (angularMass sphereDimension degree)\n                (Complex.I * (frequency : ℂ)) s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use principal complex powers and analytically continue the sphere series and both product expressions from $\\operatorname{Re}s>d$ to zero, omitting their possible positive integer poles. When $r=1$, the prescribed mass regulator gives zero at zero and zero derivative for the polynomial contribution of the angular zero mode. The thermal contribution of that mode is convergent near zero and is",
+      "id": "analytic-continuations",
+      "lean_fragment": "    let continuationDomain : Set ℂ :=\n      {s | ∀ n : ℕ, 1 ≤ n → n ≤ d → s ≠ (n : ℂ)}\n    ∃ sphere polynomial thermal : ℂ → ℂ,\n      let product : ℂ → ℂ := fun s => polynomial s + thermal s + circleZeroMode s\n      AnalyticOnNhd ℂ sphere continuationDomain ∧\n      AnalyticOnNhd ℂ polynomial continuationDomain ∧\n      AnalyticOnNhd ℂ thermal continuationDomain ∧\n      (∀ s : ℂ, (d : ℝ) < s.re →\n        sphere s = sphereSeries s ∧\n        polynomial s = polynomialSeries s ∧\n        thermal s = thermalSeries s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use principal complex powers and analytically continue the sphere series and both product expressions from $\\operatorname{Re}s>d$ to zero, omitting their possible positive integer poles. When $r=1$, the prescribed mass regulator gives zero at zero and zero derivative for the polynomial contribution of the angular zero mode. The thermal contribution of that mode is convergent near zero and is\n\n$$\nZ_0(s)=\\int_0^\\infty T_k(\\omega)\\big[(i\\omega)^{-s}+(-i\\omega)^{-s}\\big]\\,d\\omega.\n$$\n\nFor $r\\ge2$ put $Z_0=0$. The product zeta germ used for the free energy is $Z_1+Z_2+Z_0$.",
+      "id": "circle-zero-mode",
+      "lean_fragment": "    -- The remaining circle contribution converges as an integral near zero.\n    let circleZeroMode : ℂ → ℂ := fun s =>\n      if sphereDimension = 1 then\n        integrate (fun frequency =>\n          thermalDensity frequency * spectralPair 0 (Complex.I * (frequency : ℂ)) s)\n      else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the zeta regularization of Nishioka and Sato with a common radius $R>0$ and common scale $\\Lambda>0$. For each space $X$ in the comparison,\n\n$$\nF_{\\mathrm{ren}}[X]= -A[X]\\log(\\Lambda R)+F_{\\mathrm{fin}}[X],\n\\qquad A[X]=\\tfrac12\\zeta_X(0),\\qquad F_{\\mathrm{fin}}[X]=-\\tfrac12\\zeta_X'(0).\n$$",
+      "id": "free-energy-normalization",
+      "lean_fragment": "    ∃ sphere polynomial thermal : ℂ → ℂ,\n      let product : ℂ → ℂ := fun s => polynomial s + thermal s + circleZeroMode s\n      AnalyticOnNhd ℂ sphere continuationDomain ∧\n      AnalyticOnNhd ℂ polynomial continuationDomain ∧\n      AnalyticOnNhd ℂ thermal continuationDomain ∧\n      (∀ s : ℂ, (d : ℝ) < s.re →\n        sphere s = sphereSeries s ∧\n        polynomial s = polynomialSeries s ∧\n        thermal s = thermalSeries s) ∧\n      (product 0).re = (sphere 0).re ∧ (deriv product 0).re = (deriv sphere 0).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove the following conjecture. For all integers $d$ and $k$ satisfying $1\\le k\\le\\lceil d/2\\rceil-1$, the renormalized free energy of the conformally coupled free scalar satisfies\n\n$$\nF_{\\mathrm{ren}}[H^{2k}\\times S^{d-2k}]\n=F_{\\mathrm{ren}}[S^d].\n$$\n\nUse Dirichlet boundary conditions on the hyperbolic factor. The equality compares the coefficient of the logarithmic term and the finite part separately, equivalently the free energies as functions of the common logarithmic scale.\n\n$$\nA[H^{2k}\\times S^{d-2k}]=A[S^d],\n\\qquad\nF_{\\mathrm{fin}}[H^{2k}\\times S^{d-2k}]=F_{\\mathrm{fin}}[S^d].\n$$",
+      "id": "equal-logarithmic-and-finite-parts",
+      "lean_fragment": "    ∃ sphere polynomial thermal : ℂ → ℂ,\n      let product : ℂ → ℂ := fun s => polynomial s + thermal s + circleZeroMode s\n      AnalyticOnNhd ℂ sphere continuationDomain ∧\n      AnalyticOnNhd ℂ polynomial continuationDomain ∧\n      AnalyticOnNhd ℂ thermal continuationDomain ∧\n      (∀ s : ℂ, (d : ℝ) < s.re →\n        sphere s = sphereSeries s ∧\n        polynomial s = polynomialSeries s ∧\n        thermal s = thermalSeries s) ∧\n      (product 0).re = (sphere 0).re ∧ (deriv product 0).re = (deriv sphere 0).re",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-caefc7ffe7693fb0951ab2e9293268a2651d53f1",
+  "reading": {
+    "en": {
+      "contribution": "This formal statement fixes the Dirichlet spectral prescription through the convergent sphere and product expressions, their analytic continuations, and the separate thermal contribution of the circular zero mode.",
+      "credit": "Tatsuma Nishioka and Yoshiki Sato give the all dimension formulation and finite checks. They credit earlier conjectures to D. Rodríguez-Gómez and J. G. Russo and cite their comparison of the finite term in low odd dimensions.",
+      "motivation": "The conjecture asks whether the real renormalized free energy of the conformally coupled free scalar agrees on a sphere and a conformally related product with an even dimensional hyperbolic factor. It compares the anomaly coefficient and the finite part at a common radius and renormalization scale.",
+      "statement": "Prove or disprove the following conjecture. For all integers $d$ and $k$ satisfying $1\\le k\\le\\lceil d/2\\rceil-1$, the renormalized free energy of the conformally coupled free scalar satisfies\n\n$$\nF_{\\mathrm{ren}}[H^{2k}\\times S^{d-2k}]\n=F_{\\mathrm{ren}}[S^d].\n$$\n\nUse Dirichlet boundary conditions on the hyperbolic factor. The equality compares the coefficient of the logarithmic term and the finite part separately, equivalently the free energies as functions of the common logarithmic scale.\n\n$$\nA[H^{2k}\\times S^{d-2k}]=A[S^d],\n\\qquad\nF_{\\mathrm{fin}}[H^{2k}\\times S^{d-2k}]=F_{\\mathrm{fin}}[S^d].\n$$",
+      "title": "Free energy on a sphere and a product with even-dimensional hyperbolic space"
+    },
+    "zh": {
+      "contribution": "形式命题使用球面和乘积空间的收敛谱表达式及其解析延拓来固定狄利克雷正则化，并明确处理球因子为圆周时单列的热权重零模。",
+      "credit": "Tatsuma Nishioka 与 Yoshiki Sato 给出任意允许维数的表述及有限范围核对。原文将早期猜想归功于 D. Rodríguez-Gómez 与 J. G. Russo，并引用两人在较低奇数维度的有限项比较。",
+      "motivation": "这个猜想比较共形耦合自由标量在球面及与之共形相关的偶维双曲球面乘积上的重整化自由能。在共同半径和尺度下，分别比较对数异常系数与有限项。",
+      "statement": "请证明或反驳下述猜想。对任意满足 $1\\le k\\le\\lceil d/2\\rceil-1$ 的整数 $d,k$，共形耦合自由标量场的重整化自由能满足\n\n$$\nF_{\\mathrm{ren}}[H^{2k}\\times S^{d-2k}]\n=F_{\\mathrm{ren}}[S^d].\n$$\n\n双曲因子采用狄利克雷边界条件。两边使用同一对数尺度，等式分别比较对数项系数与有限部分。\n\n$$\nA[H^{2k}\\times S^{d-2k}]=A[S^d],\n\\qquad\nF_{\\mathrm{fin}}[H^{2k}\\times S^{d-2k}]=F_{\\mathrm{fin}}[S^d].\n$$",
+      "title": "球面与偶维双曲空间乘积上的自由能猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-233517-AF8C-FreeEnergyOnSphereAndEvenHyperbolicSphereProduct",
+  "review_scope": {
+    "boundary_cases": "The smallest split has a two dimensional hyperbolic factor and a circle. The polynomial density has an empty product in hyperbolic dimension two and the circle zero mode receives the prescribed separate treatment.",
+    "correspondence": {
+      "conclusion": "The equalities compare the real zero values and real derivatives of the product and sphere spectral zeta functions.",
+      "correspondence": "The series and integrals in the manuscript determine the same three analytic continuations as the frozen Lean expressions. The circle thermal term is then added near zero.",
+      "definitions": "Section Three gives the sphere spectrum. Section Four gives the Plancherel measure, Dirichlet product spectrum, order of summation and integration, and circle mode regularization.",
+      "hypotheses": "The splitting index is positive, the complementary sphere dimension is positive, and both geometries use the same radius and renormalization scale.",
+      "reviewer": "site-review-inPww7jwWrBdkEs-OmW5oziWYnsWXjZ9VK5QaV5DJrY",
+      "scope": "The formalization concerns the entire dimension family stated by Nishioka and Sato, including the separately discussed circle case. Their finite checks and physical argument leave the general finite term identity open in the fixed source.",
+      "source_statement": "Equation Four point Seventy Five asserts equality of renormalized free energies for every allowed even hyperbolic dimension split. The preceding two equations state the coefficient and finite term separately."
+    },
+    "dependencies": "The statement uses standard sphere multiplicities and the specified spectral regularization. The related appendix identity for an isolated hyperbolic space is a separate formal result.",
+    "domains": "The natural dimensions and degrees label manifolds and their modes. Positive real frequencies are integrated, and the analytic continuation parameter is complex.",
+    "nonvacuity": "There are valid splits for all total dimensions at least three. The common convergence half plane makes the analytic germs determined, so their zero values and derivatives cannot be chosen freely.",
+    "preparer": "site-publication-caefc7ffe7693fb0951ab2e9293268a2651d53f1",
+    "reviewer": "site-review-inPww7jwWrBdkEs-OmW5oziWYnsWXjZ9VK5QaV5DJrY",
+    "source_sha256": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25",
+    "target_digest": "f6a111cc8d26f29a3d74e2c9fbd34b977355577575eaa0af5638ee6b2e31e48a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tatsuma Nishioka",
+      "Yoshiki Sato"
+    ],
+    "locator": "Section One, subsection One, equation One point Thirteen and footnote Five. Section Four, subsection Three, part Two, equations Four point Seventy-Three through Four point Seventy-Five. Printed pages seven and thirty-seven.",
+    "path": "README.md",
+    "prior_credit": "Nishioka and Sato state the all-dimension family and credit earlier conjectures to D. Rodríguez-Gómez and J. G. Russo. They also cite those authors for the finite-part comparison in odd dimensions through dimension seven.",
+    "revision": "caefc7ffe7693fb0951ab2e9293268a2651d53f1",
+    "sha256": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25"
+  },
+  "source_digest": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25",
+  "sources": {
+    "README.md": {
+      "sha256": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d k : ℕ, 1 ≤ k → 2 * k < d →\n    let sphereDimension := d - 2 * k\n    let angularMass : ℕ → ℕ → ℂ := fun dimension degree =>\n      (degree : ℂ) + ((dimension : ℂ) - 1) / 2\n    let multiplicity : ℕ → ℕ → ℂ := fun dimension degree =>\n      if dimension = 1 then\n        if degree = 0 then 1 else 2\n      else\n        (2 * (degree : ℂ) + (dimension : ℂ) - 1) *\n          (Nat.factorial (degree + dimension - 2) : ℂ) /\n          ((Nat.factorial (dimension - 1) : ℂ) * (Nat.factorial degree : ℂ))\n    let spectralPair : ℂ → ℂ → ℂ → ℂ := fun center shift s =>\n      Complex.cpow (center + shift) (-s) + Complex.cpow (center - shift) (-s)\n    let sphereSeries : ℂ → ℂ := fun s =>\n      tsum (fun degree : ℕ =>\n        multiplicity d degree * spectralPair (angularMass d degree) (1 / 2) s)\n    let polynomialDensity : ℝ → ℂ := fun frequency =>\n      ((-1 : ℂ) ^ k / (Nat.factorial (2 * k - 1) : ℂ)) * (frequency : ℂ) *\n        Finset.prod (Finset.range (k - 1)) (fun j : ℕ =>\n          (frequency : ℂ) ^ (2 : ℕ) + ((j : ℂ) + 1 / 2) ^ (2 : ℕ))\n    let thermalDensity : ℝ → ℂ := fun frequency =>\n      (-2 : ℂ) * polynomialDensity frequency /\n        ((Real.exp (2 * Real.pi * frequency) : ℂ) + 1)\n    let integrate : (ℝ → ℂ) → ℂ := fun f =>\n      MeasureTheory.integral (MeasureTheory.volume.restrict (Set.Ioi (0 : ℝ))) f\n    -- The circle mode of degree zero is omitted from the polynomial term.\n    let firstDegree : ℕ := if sphereDimension = 1 then 1 else 0\n    let polynomialSeries : ℂ → ℂ := fun s =>\n      tsum (fun index : ℕ =>\n        let degree := index + firstDegree\n        multiplicity sphereDimension degree *\n          integrate (fun frequency =>\n            polynomialDensity frequency *\n              spectralPair (frequency : ℂ)\n                (Complex.I * angularMass sphereDimension degree) s))\n    let thermalSeries : ℂ → ℂ := fun s =>\n      integrate (fun frequency =>\n        thermalDensity frequency *\n          tsum (fun index : ℕ =>\n            let degree := index + firstDegree\n            multiplicity sphereDimension degree *\n              spectralPair (angularMass sphereDimension degree)\n                (Complex.I * (frequency : ℂ)) s))\n    -- The remaining circle contribution converges as an integral near zero.\n    let circleZeroMode : ℂ → ℂ := fun s =>\n      if sphereDimension = 1 then\n        integrate (fun frequency =>\n          thermalDensity frequency * spectralPair 0 (Complex.I * (frequency : ℂ)) s)\n      else 0\n    let continuationDomain : Set ℂ :=\n      {s | ∀ n : ℕ, 1 ≤ n → n ≤ d → s ≠ (n : ℂ)}\n    ∃ sphere polynomial thermal : ℂ → ℂ,\n      let product : ℂ → ℂ := fun s => polynomial s + thermal s + circleZeroMode s\n      AnalyticOnNhd ℂ sphere continuationDomain ∧\n      AnalyticOnNhd ℂ polynomial continuationDomain ∧\n      AnalyticOnNhd ℂ thermal continuationDomain ∧\n      (∀ s : ℂ, (d : ℝ) < s.re →\n        sphere s = sphereSeries s ∧\n        polynomial s = polynomialSeries s ∧\n        thermal s = thermalSeries s) ∧\n      (product 0).re = (sphere 0).re ∧ (deriv product 0).re = (deriv sphere 0).re\n",
+    "state": "preparing",
+    "target_digest": "f6a111cc8d26f29a3d74e2c9fbd34b977355577575eaa0af5638ee6b2e31e48a"
+  },
+  "target_id": "proposition"
+}
