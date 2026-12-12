@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Complementary dimension one is included at the largest index in each odd total dimension.",
+      "clause": "dimension-split",
+      "conclusion": "Every split asserted in the paper is represented and the same total dimension is used on both sides.",
+      "definitions": "The hyperbolic factor has dimension twice the splitting index and the sphere has the complementary dimension.",
+      "dependencies": "The strict inequality ensures natural subtraction computes the positive complementary dimension.",
+      "hypotheses": "The integer ceiling bound is equivalent to twice the positive index being strictly less than the total dimension.",
+      "nonvacuity": "The total dimension three and splitting index one satisfy the stated inequalities.",
+      "quantifiers": "Both dimensions are quantified universally as integers in the manuscript and as natural numbers in the target.",
+      "scope_and_credit": "The permitted family is the one stated by Nishioka and Sato in their full dimension comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In degree zero the factorial formula gives multiplicity one and the smaller base stays positive.",
+      "clause": "sphere-angular-spectrum",
+      "conclusion": "The target sphere series uses both negative powers at every degree with the manuscript multiplicity.",
+      "definitions": "The angular shift, factorial multiplicity and opposite half shifts agree with the spherical formulas in Section Three.",
+      "dependencies": "The gamma factors in the source equal the displayed factorials at the indicated integer arguments.",
+      "hypotheses": "The total sphere has dimension at least three, so both bases are positive and the factorial indices are nonnegative.",
+      "nonvacuity": "Both shifted bases are present even in the smallest total dimension and both grow with degree.",
+      "quantifiers": "Each degree belongs to the nonnegative integers and the sphere sum starts at degree zero.",
+      "scope_and_credit": "These definitions implement the original spherical calculation of Nishioka and Sato.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For hyperbolic dimension two the product is empty and its value is one.",
+      "clause": "plancherel-density",
+      "conclusion": "Both densities agree after shifting the manuscript product index by one to start at zero in Lean.",
+      "definitions": "Finite volume gives the signed inverse factorial. Splitting hyperbolic tangent supplies the exponential denominator and negative two factor.",
+      "dependencies": "Section Four derives the volume normalization and the half integer factors used in the split measure.",
+      "hypotheses": "The hyperbolic dimension is positive and even throughout, so the even dimensional Plancherel formula applies.",
+      "nonvacuity": "The polynomial term has its displayed nonzero coefficient and the thermal denominator is strictly positive.",
+      "quantifiers": "The density is a function of real positive frequency for every allowed hyperbolic half dimension.",
+      "scope_and_credit": "The density and split come from the source regularization for the even dimensional hyperbolic factor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a circle the ordinary sums start at degree one. In higher sphere dimensions degree zero is included.",
+      "clause": "product-spectral-pair",
+      "conclusion": "The polynomial term integrates before summing and the thermal term sums before integrating, as in the two source expressions.",
+      "definitions": "The polynomial term centers the powers at the frequency and the thermal term centers them at the angular mass.",
+      "dependencies": "Principal powers implement the conjugate terms of the split formula, which is used for the Dirichlet spectrum in Section Four.",
+      "hypotheses": "The sphere factor is positive dimensional and the separated circle mode makes its remaining angular masses strictly positive.",
+      "nonvacuity": "After removing the circle zero mode from these sums, the bases are nonzero and the defining expressions have a common convergence half plane.",
+      "quantifiers": "The integrals range over positive real frequencies and each series runs over all angular degrees from its prescribed starting degree.",
+      "scope_and_credit": "The two orders and two choices of conjugate powers follow the paper’s split Plancherel prescription.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the continuation domain, and possible poles of the displayed spectral continuations are among the removed positive integers.",
+      "clause": "analytic-continuations",
+      "conclusion": "The analytic functions extend the defining data to a neighborhood of zero. The punctured plane is connected and contains the agreement half plane.",
+      "definitions": "The continuations are holomorphic on the complex plane with the positive integers up to the total dimension removed.",
+      "dependencies": "The finite products from integration and shifted Hurwitz zeta from summation yield the possible positive integer poles, bounded by the degree and total dimension.",
+      "hypotheses": "The real part strictly exceeding the total dimension gives a common convergence region for the sphere and the two nonzero mode product expressions.",
+      "nonvacuity": "Agreement on a nonempty open half plane determines each continuation uniquely by the identity theorem.",
+      "quantifiers": "For each permitted dimension pair the three functions are each required to agree with the defining expression at every point of the convergence half plane.",
+      "scope_and_credit": "The analytic requirement records how the source obtains spectral values from the convergent series and integrals.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Near frequency zero the thermal density vanishes at least linearly and the powers change its absolute size by the negative real part of the exponent parameter.",
+      "clause": "circle-zero-mode",
+      "conclusion": "The remaining thermal contribution is added near zero for a circle and is set to zero in higher sphere dimensions.",
+      "definitions": "The integral has two pure imaginary bases with the thermal density and principal complex powers.",
+      "dependencies": "The circle calculation uses the source infrared regulator and combines positive and negative angular indices into multiplicities.",
+      "hypotheses": "The source mass prescription removes the polynomial zero mode from the zero value and first derivative.",
+      "nonvacuity": "Exponential decay at infinity and the integrable endpoint at small real parts make the formula analytic in a neighborhood of zero.",
+      "quantifiers": "The extra integral is taken only for the complementary dimension one and counts the angular zero mode once.",
+      "scope_and_credit": "The treatment is the circle boundary case explicitly addressed by Nishioka and Sato in Section Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The cancellation also applies in odd dimensions, where the source obtains vanishing logarithmic anomaly.",
+      "clause": "free-energy-normalization",
+      "conclusion": "The target encodes the two coefficient equalities after cancelling the corresponding nonzero normalization factors.",
+      "definitions": "The source defines the anomaly as half of the zero value and the finite term as negative half of the derivative.",
+      "dependencies": "The affine free energy formula follows from the source zeta subtraction on both geometries.",
+      "hypotheses": "The same radius and renormalization scale apply to the product and the sphere in the manuscript.",
+      "nonvacuity": "The separate spectral zero data compare two fixed numbers for each permitted dimension split.",
+      "quantifiers": "The common positive scale and radius can vary, so the affine equality is compared for all real values of their logarithm.",
+      "scope_and_credit": "The normalization and its signs follow the sphere and product free energy prescriptions in Sections Three and Four.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero mode prescription is included in the product germ when the sphere factor is a circle.",
+      "clause": "equal-logarithmic-and-finite-parts",
+      "conclusion": "Equality of the real zero values and first derivatives is equivalent to equality of both real coefficients of the free energy as a function of the common logarithmic scale.",
+      "definitions": "The real spectral values at zero give the anomaly coefficients up to a common half. The derivatives give the finite terms up to a common negative half.",
+      "dependencies": "The equality of affine functions of the common logarithmic scale is equivalent to comparing their coefficients. The common factors of one half cancel.",
+      "hypotheses": "The two geometries have a common radius and scale and the hyperbolic factor uses the source Dirichlet prescription.",
+      "nonvacuity": "The two equalities compare fixed spectral germs. Conjugate pairs yield real data on real arguments near zero by uniqueness of continuation.",
+      "quantifiers": "Both spectral equalities hold for each dimension split in the initial universal quantifiers.",
+      "scope_and_credit": "Equations Four point Seventy Three through Four point Seventy Five state the all dimension source comparison. Earlier related conjectures are credited in the paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f130f54fca0ebad2d93a642306b492db82826411c0cd838fe1a2c7a89854c678",
+  "repository": "lean4human/L4H-20261211-233517-AF8C-FreeEnergyOnSphereAndEvenHyperbolicSphereProduct",
+  "reviewer_operation": "site-review-inPww7jwWrBdkEs-OmW5oziWYnsWXjZ9VK5QaV5DJrY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clauses cover the universal split, sphere spectral data, both hyperbolic densities, the two ordered spectral expressions, analytic continuations, the boundary contribution of the circular zero mode, and the real anomaly and finite part equalities. Together these give exactly the comparison in the fixed edition, with the common normalization absorbed in the two zero data equalities.",
+  "source_digest": "f79b961ad5b5b7bf67ef1c2b8357035f103b49c0635717a77384bc112c1d8e25",
+  "target_id": "proposition"
+}
